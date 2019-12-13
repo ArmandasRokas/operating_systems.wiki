@@ -657,7 +657,7 @@ https://www.geeksforgeeks.org/page-replacement-algorithms-in-operating-systems/
 - **First-In, First-Out(FIFO)**
   - Approximates **random** scheduling in performance if there are many processes competing for the disk
 
-![fifo](pics/fifo_disk.png)
+![fifo](pics/fifo_disk.PNG)
 
 - **Priority**
 
@@ -675,7 +675,7 @@ https://www.geeksforgeeks.org/page-replacement-algorithms-in-operating-systems/
 
   - **Disadvantages**: risk for starvation, some request unfulfilled until the entire queue is emptied
 
-    ![sstf](pics/sstf.png)
+![sstf](pics/sstf.png)
 
 - **SCAN** (also know as the elevator algorithm):
 	
