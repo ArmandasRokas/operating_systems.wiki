@@ -27,8 +27,7 @@ write(1, buff, 100)   // 1 console
 
 - ISA low level abstractions
 - Linux multiple user can log in and do stuff.. Time sharing 
-- **Process** is instance of program
-- Scheduling - priotizing
+- Scheduling - prioriterizing
 
 ```
 shell <--> OS
@@ -99,8 +98,6 @@ exec
 - `COW` copy and write
 - Optimization of process. pointer changes after variable modified. That menas it does not copy the process. At first it points only to the same adress
 - on exit. parent process goes to chil process and reads status. Child in Zmobie state meanwhile. Parent responsibility to clean the child
-- Every process gets zombie process
-- 
 
 ### Pipe
 
@@ -122,54 +119,89 @@ exec
 - trap is responsibel for switiching from user to kernel mode
 - printf switch to kernel mode, becasue there is some security of OI
 
+
+
 ### Week 4
+- Multiprogramming - uniprocessor system
+- Multiprocess - parallel execution
+- **atomic** - write/read console. Should be atomic
+- `critical section` -  should not interleaves
+- **race condition** - the last who wrties persist
+- if statment in ehile checks if other code not in critical section
+- Cooperation  by sharing / by sending messages (signal, more tight), but problem are the same: deadlocks, interleaving
+- if value less than 0, so process is block
+- Binary semaphy is just 0 and 1. Availble or not
+- 
 
-- What you understand by reflecting other ass.
-
-#### Process
-
-- Steps of process
-  - need
-  - environment
-  - execution
-  - termination
-- childs will be terminated when a parent is terminated
-
-
-
-#### threads
-
-- Threads is more faster than process
-- TCB - thread control block, like PCB - process control block
-- Threads sharing heaps, global variables, code
-- synchronization is difficult(concurrency). Can mess up other threads
-- Type
-  - user level threads
-  - kernel level threads
-- Every process has a thread, when you create a thread you need synchronize them
-- Every thread has a pointer to PCB. There is no concept parent and child. There is a concept of joint
-- Threads in user level is fast, because it does not to switch to kernel mode
-- How do you release control for a thread
-  - internally - helt - threads  give up (there is timer, do net to care about)
-  - externally - hardware interrupt
-- problem 4.9 code
-- global variabal - every thread can access
-- fucntion varbiales, threads has own 
-- `thread_function` argument, what is threads start point
-- `pthread_exit`
-- in threads there is join instead of `wait()`
-- Kernel level threads scheduled by kernel
-- `pthreads` is user level threads
-- interrupt - created kernel level threads
-- interrupt means that is smash all CPU
+### Week 6
+- **Mutual exclution ** mean kritikal sketion, need exclusive access to behave. not interrupted by other threads. preventing from that is mutual exclution. One precess should be acess resource at one time
+- ** DEadlock** situation where bunch of process. one process is waiting from anothe process to release. and other dirrection. Permennent
+- Consume resoruces - f.ek.s signal
+- **Circular Wait** just a deadlock.
+- **safe state** , if it can be lead to deadlock
+- Deadlock avoidance. No roll backs.  need to know a head of time
+- Will try to find process that will not end up i deadlock
+- Figure 6.12
+- **Shared memeory**. Application should implement sync.
+- **Signal**. Should be signal handler. Can be prioritized
+- put to the block state, waitning for resource 
+- writer/consumer. Client/server
 
 
+### Week 7
+- they block for som reason, e.g.  they are waiting for IO
+- IPC -one of is  shared memory. More diffuclt in Memeory protecton
+- Process divided to pages
+- Memory divided to frames
 
-| **Threads** | **Processes** |
-| ----------- | ------------- |
-| No data, heaps | heap, global variables PCB |
-| Cannot exist alone | If process dies so does all this threads |
-| if Each thread  dies, stack is preclaimed |  |
-| Each thread has private TID, state, TCB, stack, reg | Threads shares code, files, etc. |
+### Week 8
+- not physical data represended to programmer. Only virtual
+- Thrasing, not able to load right process
+- Paging vs segmentation - segments is dynamic grow and shrank.  Length property
+- Inverted page table - makes pages table smaller. Maps  frames to pages. Needs to add process id to frame. Increase look up time. Hash function. 
+- TLB- faster memor acess, caching
+- Arrays handled by segmantation. 
+- 2`*` - use bit is one
+- if modified, so update value in seconday memory. Free page list do not need write back to secondary memory
 
 
+- own `malloc`
+- next-fit. like clock
+- buddy system. locate bigger location
+
+
+
+### Week 11
+
+- DMA totally independe from CPU
+- Interrupt low coupling
+- Logical -> Device OI . Becomes device specific. goes through layer of abstraction
+- I/O sheduler for every O/I
+- Single buffer. The idea After I/O request a process can be swapped out . The system can take over, when O/I send everytinhg,  interrupt made and process swapped again back. So there is no need to keep process in MM
+- RAID optimization O/I, RAID is not replacment for backup
+- RAID 0 - multiple physical device to on virtual device
+- 
+
+### Week 12
+
+- not valotile - persist them
+- directoty is just a list of files
+- direct data pointer 12. Points to the data
+
+### Week 13
+
+- **Exam** Presentation of ass'es. 
+- virtualaztion used for testing purposes
+- purpose with virtulaztion to isolate applications
+- virtualu machine does not know if it runs in virtual environment
+- Hypervisor between hardware and virtual OS
+- Type 1 is faster and easir to deploy. Type 2
+-  Type 1 provides diffrent device driver fro different OS
+- Paravirtualized modified drives.  Knows that runs on virtual
+- Paravirtualizied vs Hardware-Assisted Virtualization.  other way around than paravirtualized
+- Container Virtualalization. Docker. Lighter and faster
+- Container Engine. Just a module in linux
+- Container sepeeration modules. Can specifies application used ,libraries
+- Ring O: how privigaled application run on kernel. Hypervisor  catches system calls
+- Decoupled access virtual machines and hardware
+- 
