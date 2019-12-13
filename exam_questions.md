@@ -140,7 +140,7 @@ Heap						  |
 Signals and signal handlers   |
 ```
 
-![threads](pics/multithreaded.png)
+![threads](pics/multithreaded.PNG)
 
 ### c)  Give examples of when to use processes over threads.
 
