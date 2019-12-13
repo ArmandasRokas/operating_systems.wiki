@@ -22,7 +22,8 @@ Interrupt is a signal emitted by hardware or software when a process or an event
 
  is a technique which enables many people, located at various terminals, to use a particular computer system at the same time
 
-##### 
+##### Thrasing
+A state in which the system spends most of its time swapping process pieces rather than executing instructions. To avoid this, the operating system tries to guess, based on recent history, which pieces are least likely to be used in the near future.
 
 ### Week 4 Threads
 ##### Context switch

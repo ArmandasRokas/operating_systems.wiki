@@ -191,17 +191,16 @@ exec
 ### Week 13
 
 - **Exam** Presentation of ass'es. 
-- virtualaztion used for testing purposes
-- purpose with virtulaztion to isolate applications
+- virtualization used for testing purposes
 - virtualu machine does not know if it runs in virtual environment
 - Hypervisor between hardware and virtual OS
-- Type 1 is faster and easir to deploy. Type 2
--  Type 1 provides diffrent device driver fro different OS
+- Type 1 is faster and easier to deploy. Type 2
+-  Type 1 provides different device driver for different OS
 - Paravirtualized modified drives.  Knows that runs on virtual
 - Paravirtualizied vs Hardware-Assisted Virtualization.  other way around than paravirtualized
 - Container Virtualalization. Docker. Lighter and faster
 - Container Engine. Just a module in linux
-- Container sepeeration modules. Can specifies application used ,libraries
+- Container separation modules. Can specifies application used ,libraries
 - Ring O: how privigaled application run on kernel. Hypervisor  catches system calls
 - Decoupled access virtual machines and hardware
 - 

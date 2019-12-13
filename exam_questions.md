@@ -709,9 +709,23 @@ https://www.geeksforgeeks.org/page-replacement-algorithms-in-operating-systems/
 These three concept are the base of RAID, since the result **in each RAID configuration**, that’s done in order to provide flexibility and to achieve different purposes.
 
 - **Striping**: means that data is stored across multiple drives, this achieves **performance**. Disc speeds are increased exponentially with each drive that is added. This method is commonly used in video editing studios. 
-- **Spanning** that allows multiple hard drives to behave as a single large drive. When the first drive becomes full, it simply overflows into the next. This method is useful because additional drives can be added easily without having to make major system modifications.  Spanning is great for everyday users who have upgraded their system's data storage capacity. 
+- **Spanning**(not part of RAID) that allows multiple hard drives to behave as a single large drive. When the <u>first drive becomes full, it simply overflows into the next</u>. This method is useful because additional drives can be added easily without having to make major system modifications.  Spanning is great for everyday users who have upgraded their system's data storage capacity. 
 - **Mirroring**: it creates a perfect copy of the data, this avoids **data loss**.
 - **Parity**: this means creating [*parity*](http://en.wikipedia.org/wiki/Parity_bit) in order to achieve **fault tolerance**.
+
+```
+********* Parity *********
+Alice wants to transmit: 1001
+Alice computes parity bit value: 1^0^0^1 = 0
+Alice adds parity bit and sends: 10010
+
+...TRANSMISSION ERROR...
+
+Bob receives: 11010
+Bob computes overall parity: 1^1^0^1^0 = 1
+Bob reports incorrect transmission after observing unexpected odd result.
+
+```
 
 #### RAID 0 (Block Striping, No Mirroring, No Parity)
 
@@ -741,19 +755,96 @@ This is one of the most common setups in small environments. It provides a good 
 
 Almost identical to RAID 5 it uses two parity blocks instead of one (RAID 5 uses one). Provides **two** drives **fault tolerance**, but will require **a minimum of four drives**.
 
-
 ## 9. What are common file organizations
+
+- In choosing a file organization, several criteria are important:
+  - Short access time
+  - Ease of update
+  - Economy of storage 
+  - Simple maintenance
+  - Reliability
+- For example, for economy of storage, there should be <u>minimum redundancy in the data</u>. On the other hand, redundancy is a primary <u>means of increasing the speed of access to data</u>. An example of this is the use of indexes.
+
+- **The pile**
+  - Least complicated form of file organization
+  - Data are collected in the order they arrive
+  - Purpose is simply to accumulate the mass of data and save it
+  - **Disadvantage**:
+    - If we wish to find a record that contains a particular field with particular value, it is necessary to examine each record in the pile until the desired record is found
+
 ### a. Discuss various file allocation methods
+
+
+
 ### b. What are access rights, explain methods to achieve access control.
 ### c. What are inodes? [^inode][^inodejavapoint]
-- files are indexed by a number, called the inode
+- Files are indexed by a number, called the inode
 - when you delete a file, what is the inode is unlinked from the filename.  if some other program is using the file, it still has a link open to the OS, and will continue to be updated. A file is not really deleted until all links have been removed
-- Advantages: 
+- **Advantages**: 
 	- Changes files while they are open (unlike NTFS, FAT)
-- inode has several attributes associated with it, like permissions, name
- ![inode](pics/inodes.PNG)
+- inode has several attributes associated with it, like permissions
+- **filename** is not in inode since we have ==hard link== that two filenames can point to the same inode, so the name of the file is stored within the directories' information structure.
+- ![filenames](pics/filenames.PNG)
+- ![inode](pics/inodes.PNG)
+
+- in order to look up inode number: `ls -l ` 
+
 ## 10. What is Virtualization?
+
+- Virtualization technology **enables a single PC** to run **multiple operating system** or **multiple sessions of a single OS**  
+- **Abstraction layer between the software and the physical hardware**.
+- Virtualization turn **physical resources** into logical/ **virtual resources**
+- one of **purpose** with virtualization is to isolate applications
+- Virtualization: extends or place an existing interface to mimic the behavior of another system.
+
+![virtualization](pics/virtualization.PNG)
+
+- In addition for example: **Wine** not presenting different architecture, but implementing **win32 API** in Linux. JVM is another example of virtualization
+
 ### a. Discuss hypervisor type1 vs hypervisor type 2 vs Containerization
+
+- Extra level that is providing virtualization called Hypervisor that is the main piece of software in virtualization
+- **Hypervisor Type 1**
+	- runs directly on a machine
+	- **Examples**: VMware ESX, Microsoft Hyper-V
+- **Hypervisor Type 2**
+	-  runs on Host operating system that provides virtualization services, such as I/O device support and memory management
+	-  **Examples**: VMware Workstation, Oracle VM VirtualBox
+
+![hypervisors](pics/hypervisors.PNG)
+
+- **Containerization**:
+
+  - runs on top of the host OS kernel 
+  - provides an isolated execution environment for application
+  - all containerized applications on host share a **common OS kernel**. This eliminated the resources needed to run a separate OS for each application and greatly **reduce overhead**.
+  - containers emerged as a way of running applications in more **flexible and agile** way
+  - Linux container enables running lightweight applications in isolation in the same operating system
+- A concept related to containers is that of **microservices**
+  -  instead of having a monolithic application stack, each specific service in an application is broken out into individual parts
+  - **Benefits**:
+		- Microservices implement much smaller deployable unit, which then enables the user to push out updates or do features and capabilities much more quickly
+		- Microservices also support precise **scalability**. Because a microservice is section of much larger application, it can easily be replicated to create multiple instances, and spread to load for just that one small piece of the application instead of having to do so for the entire application
+		- Can be by small teams from the beginning separated by service boundaries
+- **Docker**
+  - Docker provides a simple and standardized way to run containers
+  - encapsulate applications from infrastructure
+  - Docker platform **remove the hypervisor layer** from your Hardware, It run directly on top of bare metal Operating system
+  - you can **multiple isolated applications** or **services run on a single host**
+  - Docker container also run in Linux
+  - Docker containers are <u>stored in the cloud as images</u> and called upon for execution by users when needed
+  - **Docker image**: Docker images are <u>read-only templates</u> from which Docker containers are instantiated
+  - **Docker client**: A docker client request that an image be used to create a new container. The client can be on the same platform as a Docker host or a Docker machine. 
+  - **Docker host**: a platform with it own host OS that executes containerized application
+  - **Docker engine**: is the core of Docker system; it is the application installed on the host machine
+  - **Docker machine**: The Docker machine can run on a separate system from the
+    Docker hosts, used to set up Docker engines. The Docker machine installs the
+    Docker engine on a host and configures the Docker client to talk to the Docker
+    engine. The Docker machine can also be used locally to set up a Docker image
+    on the same host as is running Docker machine.
+  - **Docker registry**: A docker registry <u>stores Docker images</u>. After you build a Docker image, you can push it to a public registry such as Docker hub or to a private registry running behind your firewall. You can also search for existing images and pull them from the registry to a host
+  - **Docker hub**: This is the collaboration platform, public repository of Docker container images. <u>Users can use images stored in a hub that are contributed by others</u> and contribute their own custom images. 
+  - https://vmarena.com/docker-architecture-and-components/
 
 
 
