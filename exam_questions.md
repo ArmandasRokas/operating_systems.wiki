@@ -475,7 +475,7 @@ disk.signal();					disk.signal();
   - **Short-term scheduling**- the decision as to <u>which available process</u> will be <u>executed</u> by the processor
   - **I/O scheduling** - the decision as to which process's pending I/O request shall be handled by an available I/O device
 
-![typesprocessorsheduling](pics/type_processor_sheduling.png)
+![typesprocessorsheduling](pics/type_processor_sheduling.PNG)
 
 ### a. Compare the difference scheduling algorithms
 
@@ -622,7 +622,7 @@ Why schedulers:
   - **Disadvantage**: requires a great deal of <u>overhead</u>( tagged each page with the time of last reference
 - **Clock**
   - First time set the value Use=0 and the next time frame will be replaced with the request
-  - <img src="pics/clock.png" alt="clock" style="zoom:100%;" />
+  - <img src="pics/clock.PNG" alt="clock" style="zoom:100%;" />
 - **Optimal**
   - the time to the next reference is the longest
   - impossible to implement in real-world because impossible to have prefect knowledge of future event
@@ -645,13 +645,13 @@ https://www.geeksforgeeks.org/page-replacement-algorithms-in-operating-systems/
 - *Paging is transparent to the programmer*
 - Each process is associated with a segment table and a number of page tables, one per process segment
 
-![segm_paging](pics/segm_paging.png)
+![segm_paging](pics/segm_paging.PNG)
 
 ## 8. What are the different disk scheduling policies
 - **Seek time** is the time taken to locate the disk arm to a specified track where the data is to be read or write. 
 - **Rotational Latency**: Rotational Latency is the time taken by the desired sector of disk to rotate into a position so that it can access the read/write heads. 
 - **Transfer Time**: Transfer time is the time to transfer the data.
-![disk_access_response_time](pics/disk_access_response_time.png)
+![disk_access_response_time](pics/disk_access_response_time.PNG)
 - **Why**? For a single disk, there will be a number of I/O requests(read and writes) from various processes in the queue. If we select items from the queue in random order then we can expect that tracks to be visited will occur randomly, giving poor performance
 - The requested tracks, in the order received by the disk scheduler, are <u>55, 58, 39, 18, 90, 160, 150, 38, 18</u>
 - **First-In, First-Out(FIFO)**
@@ -751,7 +751,7 @@ Almost identical to RAID 5 it uses two parity blocks instead of one (RAID 5 uses
 - Advantages: 
 	- Changes files while they are open (unlike NTFS, FAT)
 - inode has several attributes associated with it, like permissions, name
- ![inode](pics/inodes.png)
+ ![inode](pics/inodes.PNG)
 ## 10. What is Virtualization?
 ### a. Discuss hypervisor type1 vs hypervisor type 2 vs Containerization
 
