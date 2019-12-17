@@ -839,7 +839,15 @@ Almost identical to RAID 5 it uses two parity blocks instead of one (RAID 5 uses
 
 ### b. What are access rights, explain methods to achieve access control.
 
-
+- **Access rights** - control the ability of the users to view, change, navigate and execute a file 
+- Two approaches:
+- **Access list and groups** (Windows NT) 
+  - Keep an access list for each file with user name and type of access
+  - **Disadvantage**: lists can become large and tedious to maintain
+- **Access control bits** (Unix)
+  - Only three categories of users (owner, group, world)
+  - Three types of access privileges (read, write, execute)
+  - Maintain a bit for each combination (111101000 = rwxr-x---) .  9 bits in total. 3bit the users himself, three bits for a group and last 3 bits for the world. d stands for directory
 
 ### c. What are inodes? [^inode][^inodejavapoint]
 - `inodes` is a control structure that contains the key information needed by operating system for a particular file. 
