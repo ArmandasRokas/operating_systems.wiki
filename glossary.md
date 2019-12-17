@@ -1,4 +1,8 @@
 ### Other
+
+##### Batch processing
+jobs that can run without end user interaction, or can be scheduled to run as resources permit
+
 ##### Kernel
 
 a computer program that is the core of a computer's operating system, with complete control over everything in the system

@@ -757,6 +757,10 @@ Almost identical to RAID 5 it uses two parity blocks instead of one (RAID 5 uses
 
 ## 9. What are common file organizations
 
+- **Field**: basic element of data, e.g. last name
+- **Record**: is a collection of related field, e.g. employee record
+- **File**: is a collection of similar record
+- **Database**: is a collection of related data
 - In choosing a file organization, several criteria are important:
   - Short access time
   - Ease of update
@@ -771,14 +775,75 @@ Almost identical to RAID 5 it uses two parity blocks instead of one (RAID 5 uses
   - Purpose is simply to accumulate the mass of data and save it
   - **Disadvantage**:
     - If we wish to find a record that contains a particular field with particular value, it is necessary to examine each record in the pile until the desired record is found
+  - ![pile](pics/pile.PNG)
+- **The sequential file**
+  - Most common form of file structure
+  - A fixed format is used for records
+  - Key field uniquely identifies the record
+  - Typically used in batch application
+  - ![sequential](pics/sequential.PNG)
+- **Indexed sequential file**
+  - Records are <u>organized in sequence based on key field</u>
+  - An index to the file <u>support random access</u>
+  - The <u>index</u> in this case is a <u>simple sequential file</u>.
+  - <u>Each record</u> in the index file consists of <u>two fields</u>: a key field, which is the same as the key field in the main file, and a <u>pointer</u> into the <u>main file</u>.
+  - To see the effectiveness of this approach, consider a sequential file with 1 million records. To search for a particular key value will require on average one-half million record accesses. Now suppose an index containing 1,000 entries is constructed, with the keys in the index more or less evenly distributed over the main file. Now it will
+    take on average 500 accesses to the index file followed by 500 accesses to the main
+    file to find the record. The average search length is reduced from 500,000 to 1,000
+  - When <u>a new record is to be inserted</u> into the file, it is added to the <u>overflow file</u>. The record in the main file that immediately precedes the new record in logical sequence is updated to contain a pointer to the new record in the overflow file.
+  
+- **Index file**
+  - <u>effective search</u>, when it is necessary to search for a record on the basis of some <u>other attribute than the key field</u>
+  - in <u>some applications</u> the flexibility of efficiently searching by <u>various attributes</u> is desirable
+  - <u>multiple indexes</u>, one for each type of field that may be the subject of searches
 
 ### a. Discuss various file allocation methods
 
+- The allocation methods define how the files are stored in the disk blocks.
+- **Contiguous Allocation**:
+  - each file occupies a contiguous set of blocks on the disk
+  - The directory entry for a file with contiguous allocations contains
+    - Address of **starting block**
+    - **Length** of the allocated portion
+  - ![contiguous_file_allocation](pics/contiguous_file_allocation.PNG)
+  - **Advantages**:
+    - Both the <u>Sequential</u> and <u>Direct Accesses</u> are supported by this. For direct access, the address of the kth block of the file which starts at block b can easily be obtained as (b+k).
+    - This is <u>extremely fast</u> since the number of seeks are minimal because of contiguous allocation of file blocks.
+  - **Disadvantages**:
+    - This method suffers from both <u>internal and external fragmentation</u>. This makes it <u>inefficient in terms of memory utilization</u>
+    - <u>Increasing file size is difficult</u> because it depends on the availability of contiguous memory at a particular instance.
+    - ![Contiguous_File_Allocation_After_Compaction](pics/Contiguous_File_Allocation_After_Compaction.PNG)
+- **Chained Allocation**:
+  -  each file is like a linked list of disk blocks which **need not be** contiguous
+  - **Advantages**:
+    - This is very flexible in terms of file size. File size can be increased easily since the system does not have to look for a contiguous chunk of memory.
+    - This method does not suffer from external fragmentation. This makes it relatively better in terms of memory utilization.
+  - **Disadvantages**:
+    - Because the file blocks are distributed randomly on the disk, a large number of **seeks** are needed to access every block individually. This makes linked allocation **slower**.
+    - It does **not support random or direct access**. We can not directly access the blocks of a file. A block k of a file can be accessed by traversing k blocks sequentially (sequential access ) from the starting block of the file via block pointers.
+    - **Pointers** required in the linked allocation incur some extra overhead.
+  - ![chained_alloc](pics/chained_alloc.PNG)
 
+- **Indexed allocation**
+  - **Index block** contains the pointers to all the blocks occupied by a file
+  - **Advantages**:
+    - This supports direct access to the blocks occupied by the file and therefore provides fast access to the file blocks.
+    - It overcomes the problem of external fragmentation.
+  - **Disadvantages**:
+    - For very small files, say files that expand only 2-3 blocks, the indexed allocation would keep one entire block (index block) for the pointers which is inefficient in terms of memory utilization. However, in linked allocation we lose the space of only 1 pointer per block.
+  - ![indexed_alloc](pics/indexed_alloc.PNG)
+- **Multilevel indexing**:
+  - Inodes 
+  - **Advantages**:
+    -  eliminates the need for allocating the entire index block for small files
 
 ### b. What are access rights, explain methods to achieve access control.
+
+
+
 ### c. What are inodes? [^inode][^inodejavapoint]
-- Files are indexed by a number, called the inode
+- `inodes` is a control structure that contains the key information needed by operating system for a particular file. 
+- Files are indexed by a number, called the `inode`
 - when you delete a file, what is the inode is unlinked from the filename.  if some other program is using the file, it still has a link open to the OS, and will continue to be updated. A file is not really deleted until all links have been removed
 - **Advantages**: 
 	- Changes files while they are open (unlike NTFS, FAT)
@@ -786,7 +851,7 @@ Almost identical to RAID 5 it uses two parity blocks instead of one (RAID 5 uses
 - **filename** is not in inode since we have ==hard link== that two filenames can point to the same inode, so the name of the file is stored within the directories' information structure.
 - ![filenames](pics/filenames.PNG)
 - ![inode](pics/inodes.PNG)
-
+- Multi-level indexed files ()
 - in order to look up inode number: `ls -l ` 
 
 ## 10. What is Virtualization?
