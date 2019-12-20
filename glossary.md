@@ -1,5 +1,3 @@
-### Other
-
 ##### Batch processing
 jobs that can run without end user interaction, or can be scheduled to run as resources permit
 
@@ -50,11 +48,8 @@ is a software layer that provides you some basic functionalities to abstract the
 ##### Trap 
 is like a exception in Java. Code throws an excepion that is catched and handled depend on trap. and resume process afterwards
 
-### Week 4 Threads
 ##### Context switch
 is a procedure that a computer's CPU (central processing unit) follows to change from one task (or process) to another 
-
-### Week 10
 
 ##### block
 
@@ -81,31 +76,6 @@ any hardware used by a human operator or other systems to communicate with a com
 
 Direct memory access (DMA) is a method that allows an input/output (I/O) device to send or receive data directly to or from the main memory, bypassing the CPU to speed up memory operations. The process is managed by a chip known as a DMA controller 
 
-##### disk access time
-
-
-
-##### disk cache
-##### interrupt-driven I/O
-##### input/output (I/O)
-##### I/O buffer
-##### I/O channel
-##### I/O processor
-##### logical I/O
-##### magnetic disk
-##### programmed I/O
-##### read/write head
-##### RAID
-##### rotational delay
-##### sector
-##### seek time
-##### stream-oriented device
-##### track
-##### transfer time
-
-
-
-### Week 11
 ##### File 
 Logical unit of data on a storage device
 
