@@ -19,6 +19,19 @@ when the time for it to complete a task is determined principally by the speed o
 ##### Multiprogramming
 multiprogramming operating system allows more than one program to run simultaneously using a single CPU
 
+##### Multiprogramming vs Multitasking
+
+| Multiprogramming                                             | Multitasking                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------ |
+| In multiprogramming, multiple processes run concurrently at the same time on a single processor | Multitasking is when more than one task is executed at a single time |
+| It is based on the concept of context switching              | It is based on the concept of time sharing                   |
+| Multiple programs reside in the main memory simultaneously to improve CPU utilization so that CPU doesn't sit idle for a long time | It enables execution of multiple tasks and processes at the same time to increase CPU performance |
+| It utilizes single CPU for execution of processes            | It utilizes multiple CPUs for task allocation                |
+| It takes more time to execute the processes                  | It takes less time to execute the tasks or processes         |
+| The idea is to reduce the CPU idle time for as long as possible | The idea is to allow multiple processes to run simultaneously via time sharing |
+
+
+
 ##### Interrupt
 Interrupt is a signal emitted by hardware or software when a process or an event needs immediate attention
 
@@ -28,6 +41,14 @@ Interrupt is a signal emitted by hardware or software when a process or an event
 
 ##### Thrasing
 A state in which the system spends most of its time swapping process pieces rather than executing instructions. To avoid this, the operating system tries to guess, based on recent history, which pieces are least likely to be used in the near future.
+
+##### Registers
+A register may hold an <u>instruction</u>, a <u>storage address</u>, or any kind of data. Some instructions specify registers as part of the instruction. For example, an instruction may specify that the contents of two defined registers be added together and then placed in a specified register.
+<u>A register must be large enough to hold an instruction</u> - for example, in a 64-bit computer, a register must be <u>64 bits in length</u>
+##### Kernel
+is a software layer that provides you some basic functionalities to abstract the hardware to you. Roughly, the kernel is <u>something that turns your hardware into software</u>.
+##### Trap 
+is like a exception in Java. Code throws an excepion that is catched and handled depend on trap. and resume process afterwards
 
 ### Week 4 Threads
 ##### Context switch

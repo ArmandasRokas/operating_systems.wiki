@@ -1,5 +1,54 @@
 [TOC]
 
+- [Operating system structure](#operating-system-structure)
+- [1. What are processes?](#1-what-are-processes-)
+  * [a) What are the different process states? (s.146)](#a--what-are-the-different-process-states---s146-)
+  * [b) Explain a bit about process control in Linux.](#b--explain-a-bit-about-process-control-in-linux)
+- [2.What are threads? (30:00)](#2what-are-threads---30-00-)
+  * [a) Name different types of implementations of threads and discuss their respective characteristics (s. 183)](#a--name-different-types-of-implementations-of-threads-and-discuss-their-respective-characteristics--s-183-)
+  * [b) How do they differ from processes?](#b--how-do-they-differ-from-processes-)
+  * [c)  Give examples of when to use processes over threads.](#c---give-examples-of-when-to-use-processes-over-threads)
+- [3. Define Mutual Exclusion](#3-define-mutual-exclusion)
+  * [a. What is Peterson’s Algorithm achieve and how?](#a-what-is-peterson-s-algorithm-achieve-and-how-)
+  * [b. Explain difference between semaphores and monitor. [^monsem] (s.258)](#b-explain-difference-between-semaphores-and-monitor---monsem---s258-)
+  * [c. What is Readers/writers problem?](#c-what-is-readers-writers-problem-)
+- [4. What are deadlocks and how can they occur?](#4-what-are-deadlocks-and-how-can-they-occur-)
+  * [a. How can you resolve deadlocks? Discuss various techniques.](#a-how-can-you-resolve-deadlocks--discuss-various-techniques)
+  * [b. How does concurrency work in Linux?](#b-how-does-concurrency-work-in-linux-)
+  * [c. Explain Dinning Philosophers problem.](#c-explain-dinning-philosophers-problem)
+- [5. What are the different types of processor scheduling](#5-what-are-the-different-types-of-processor-scheduling)
+  * [a. Compare the difference scheduling algorithms (page 436)](#a-compare-the-difference-scheduling-algorithms--page-436-)
+  * [b. How does scheduling works in Linux](#b-how-does-scheduling-works-in-linux)
+- [6. Explain the different techniques of memory management, for example fixed partition, dynamic partitioning, paging, segmentation (s 346)](#6-explain-the-different-techniques-of-memory-management--for-example-fixed-partition--dynamic-partitioning--paging--segmentation--s-346-)
+  * [a. Explain different placement algorithms and explain which one works best](#a-explain-different-placement-algorithms-and-explain-which-one-works-best)
+- [7. How does virtual memory work](#7-how-does-virtual-memory-work)
+  * [Compare different page replacement algorithms](#compare-different-page-replacement-algorithms)
+  * [a. What is a translation look aside buffer (TLB) and what are its applications](#a-what-is-a-translation-look-aside-buffer--tlb--and-what-are-its-applications)
+  * [b. How does combined paging and segmentation work](#b-how-does-combined-paging-and-segmentation-work)
+- [8. What are the different disk scheduling policies](#8-what-are-the-different-disk-scheduling-policies)
+  * [a. Compare different levels of RAID](#a-compare-different-levels-of-raid)
+    + [Striping, mirroring, parity and spanning(not part of RAID)](#striping--mirroring--parity-and-spanning-not-part-of-raid-)
+    + [RAID 0 (Block Striping, No Mirroring, No Parity)](#raid-0--block-striping--no-mirroring--no-parity-)
+    + [RAID 1 (No Striping, Mirroring, No Parity)](#raid-1--no-striping--mirroring--no-parity-)
+    + [RAID 2 (Bit Striping, No Mirroring, No Parity)](#raid-2--bit-striping--no-mirroring--no-parity-)
+    + [RAID 3 (Byte Striping, No Mirroring, Dedicated Parity)](#raid-3--byte-striping--no-mirroring--dedicated-parity-)
+    + [RAID 4 (Block Striping, No Mirroring, Dedicated Parity)](#raid-4--block-striping--no-mirroring--dedicated-parity-)
+    + [RAID 5 (Block Striping, No Mirroring, Distributed Parity)](#raid-5--block-striping--no-mirroring--distributed-parity-)
+    + [RAID 6 (Block Striping, No mirroring, Distributed Parity)](#raid-6--block-striping--no-mirroring--distributed-parity-)
+- [9. What are common file organizations](#9-what-are-common-file-organizations)
+  * [a. Discuss various file allocation methods](#a-discuss-various-file-allocation-methods)
+  * [b. What are access rights, explain methods to achieve access control.](#b-what-are-access-rights--explain-methods-to-achieve-access-control)
+  * [c. What are inodes? [^inode][^inodejavapoint]](#c-what-are-inodes----inode---inodejavapoint-)
+- [10. What is Virtualization?](#10-what-is-virtualization-)
+  * [a. Discuss hypervisor type1 vs hypervisor type 2 vs Containerization](#a-discuss-hypervisor-type1-vs-hypervisor-type-2-vs-containerization)
+
+
+## Operating system structure
+![os_structure](pics/os_structure.PNG)
+
+- The kernel; is the protected part of the OS that runs in kernel mode, protecting the critical  OS data structures and devices registers from user programs.
+- everything in the kernel runs as one process
+
 ## 1. What are processes?
 
 - A process is an active program i.e. a program that is under execution. It is more than the program code as it includes the **program counter, process stack, registers, program code** etc. Compared to this, the **program code is only the text section**.
@@ -20,6 +69,58 @@
 - **init** process is the mother (parent) of all processes on the system, it’s the first program that is executed when the [Linux system boots up](https://www.tecmint.com/linux-boot-process/); it manages all other processes on the system.
 - **IPC** -  the mechanisms an operating system provides to allow the processes to manage shared data. Methods[^ipc]
 
+```c
+#include <stdio.h>
+#include <stdlib.h>									
+
+int calls; 					// DATA
+
+void fact(int a, int *b){								
+    calls++;
+    if(a == 1) return;
+    *b = *b *a;
+    fact(a-1,b); 			// STACK 
+}
+
+int main(){  
+    int n, *m; 				// STACK
+    scanf("%d", &n);
+    m = malloc(sizeof(int)); // HEAP
+    *m = 1;
+    fact(n,m);
+    printf("Factorial(%d) is %d\n", n, *m);
+    free(m);
+}
+```
+
+<img src="pics/process.PNG" alt="process" style="zoom:50%;" />
+
+- **Process in memory**
+  
+  - **Stack**:
+    - temporary data such as local variables, such as `int n` and information about function invocation
+  - **Heap**
+    - Dynamically allocated memory using `malloc` 
+  - **Data**
+    - Global data
+  - **Text**
+    - instructions from `main()`
+  - Also includes the current activity represented by the value of the **Program counter**
+  
+- **Attributes or Characteristics of a Process**
+
+  - Every process has its own <u>program control block(PCB)</u>, i.e. each process will have a unique PCB. Attributes of PCB
+
+    - **Process Id**
+    - **Process state**
+    - **CPU registers** - like the program counter(CPU registers must be saved and restored when a process is swapped in and out of CPU)
+    - **I/O status information**: for example, devices allocated to the process, open files etc.
+    - **CPU scheduling information**: For example, priority
+
+    
+
+
+
 ### a) What are the different process states? (s.146)
 
 1. **Running**: The process that is currently being executed. With single processor, at most, one process at a time can be in this state.
@@ -30,6 +131,8 @@
 6. **Zombie** Process no longer exists, but it leaves a record for its parent process to collect. Every process enters zombie process. Zombie processes don't use up any system resources
 
 - **Waiting** *means the as blocked*
+
+![process_state](pics/process_states.PNG)
 
 ### b) Explain a bit about process control in Linux.
 
@@ -149,7 +252,7 @@ Google Chrome, however, chose to create a process-per-tab. That consumes more re
 ## 3. Define Mutual Exclusion 
 
 - **Mutual exclusion** is a property of concurrency control for preventing <u>race conditions</u> in <u>critical section</u>.
-- Mutual exclusion is a condition in which there is a set of concurrent processes, only one of which is able to access a given resource or perform a given function at a time. Mutual exclusion techniques can be used to resolve conflicts, such as competition for resources, and to synchronize processes so they can cooperate.
+- Mutual exclusion is a <u>condition</u> in which there is a set of <u>concurrent processes</u>, only one of which is able to <u>access a given resource or perform a given function at a time.</u> Mutual exclusion techniques can be used to resolve conflicts, such as competition for resources, and to synchronize processes so they can cooperate.
 
 ### a. What is Peterson’s Algorithm achieve and how?
 
@@ -209,7 +312,7 @@ void main()
 
 A **Monitor** 
 
-- Monitor is a class with some hared data and  methods  working on these data designed to be accessed from multiple threads. class with provided synchronization. 
+- Monitor is a class with some shared data and  methods  working on these data designed to be accessed from multiple threads. class with provided synchronization. 
   - only one thread may execute a given monitors method at a time
   - monitors require all data to be private 
 - do not need to manage **lock** be ourselves. Monitor do this for us.
@@ -477,7 +580,7 @@ disk.signal();					disk.signal();
 
 ![typesprocessorsheduling](pics/type_processor_sheduling.PNG)
 
-### a. Compare the difference scheduling algorithms
+### a. Compare the difference scheduling algorithms (page 436)
 
 - **First Come First Serve (FCFS):** 
   - schedules according to **arrival times** of processes. 
@@ -513,7 +616,7 @@ disk.signal();					disk.signal();
 
   - **Burst Time:** *Time required by a process for CPU execution.*
 
-- **Feedback**
+- **Feedback** (page 444 )
 
   - if we have no indication of the relative length of various processes, then none of SPN, SRT and HRRN can be used
   -  Establish a <u>set of scheduling queues</u> and allocate processes to queues based on time spent in execution so far. Thus, penalize jobs that have been running longer
@@ -530,12 +633,12 @@ disk.signal();					disk.signal();
   2. If the process simply completes execution, it is removed from the system and scheduling tree.
   3. If the process reaches its *maximum execution time* or is otherwise stopped (voluntarily or via interrupt) it is reinserted into the scheduling tree based on its new spent *execution time*.
   4. The new leftmost node will then be selected from the tree, repeating the iteration.
- - The scheduler code  7000 LOC. Doing a lot of things to try to mkae better desicion, more fair
+ - The scheduler code  7000 LOC. Doing a lot of things to try to make better decision, more fair
 
 
 Why schedulers:
 - Use resources well
-- limit unnecesarry switching
+- limit unnecessary switching
 - **save energy**
 - *low cost of scheduler itself*
 - Pick the most important process
@@ -584,6 +687,9 @@ Why schedulers:
 
 
 ## 7. How does virtual memory work 
+
+Is this not like this that virtual memory allows to have  just a small part of process in memory, while without virtual memory you can swap only the whole process at the time, not a part of that. 
+
 - **Virtual memory** - is a section of a hard disk that's set up to emulate the computer's RAM. **Benefits**:
   - a process to be <u>larger</u> than physical memory
   - a process to execute <u>even if not all of the process is in memory</u>
@@ -640,7 +746,7 @@ https://www.geeksforgeeks.org/page-replacement-algorithms-in-operating-systems/
 ### b. How does combined paging and segmentation work
 
 - In a combined paging/ segmentation system a <u>user's address space is broken up into a number of segments</u>. Each segment is <u>broken up into a number of fixed-sized pages</u>
-- **Why**? Both paging and segmentation have their strengths. **Paging**, which is transparent to the programmer, eliminates external fragmentation. **Segmentation**, which is visible to the programmer, has the strengths listed earlier, including the ability to handle growing data structures, modularity, and support for sharing and protection.
+- **Why**? Both paging and segmentation have their strengths. **Paging**, which is transparent to the programmer, eliminates external fragmentation. **Segmentation**, which is visible to the programmer, has the strengths, including the ability to handle growing data structures, modularity, and support for sharing and protection.
 - *Segmentation is visible to the programmer*
 - *Paging is transparent to the programmer*
 - Each process is associated with a segment table and a number of page tables, one per process segment
@@ -652,7 +758,7 @@ https://www.geeksforgeeks.org/page-replacement-algorithms-in-operating-systems/
 - **Rotational Latency**: Rotational Latency is the time taken by the desired sector of disk to rotate into a position so that it can access the read/write heads. 
 - **Transfer Time**: Transfer time is the time to transfer the data.
 ![disk_access_response_time](pics/disk_access_response_time.PNG)
-- **Why**? For a single disk, there will be a number of I/O requests(read and writes) from various processes in the queue. If we select items from the queue in random order then we can expect that tracks to be visited will occur randomly, giving poor performance
+- **Why** **disk scheduling policies** ? For a single disk, there will be a number of I/O requests(read and writes) from various processes in the queue. If we select items from the queue in random order then we can expect that tracks to be visited will occur randomly, giving poor performance
 - The requested tracks, in the order received by the disk scheduler, are <u>55, 58, 39, 18, 90, 160, 150, 38, 18</u>
 - **First-In, First-Out(FIFO)**
   - Approximates **random** scheduling in performance if there are many processes competing for the disk
@@ -697,7 +803,7 @@ https://www.geeksforgeeks.org/page-replacement-algorithms-in-operating-systems/
 	- During scan, all new requests are put into the other queue 
 	- Service of new requests is delayed until all of the old requests have processed
 ### a. Compare different levels of RAID
-- **Raid**:
+- **Raid**( **Redundant Array of Inexpensive Disks or Drives, or Redundant Array of Independent Disks**):
 	- A method to improve **system performance** or to provide **fault tolerance** to a system.
 	- The concept behind RAID is simple: many drives working as one to achieve one of the advantages
 	- There are two ways to achieve RAID:
@@ -854,6 +960,7 @@ Almost identical to RAID 5 it uses two parity blocks instead of one (RAID 5 uses
 - Files are indexed by a number, called the `inode`
 - when you delete a file, what is the inode is unlinked from the filename.  if some other program is using the file, it still has a link open to the OS, and will continue to be updated. A file is not really deleted until all links have been removed
 - **Advantages**: 
+	
 	- Changes files while they are open (unlike NTFS, FAT)
 - inode has several attributes associated with it, like permissions
 - **filename** is not in inode since we have ==hard link== that two filenames can point to the same inode, so the name of the file is stored within the directories' information structure.
@@ -862,7 +969,7 @@ Almost identical to RAID 5 it uses two parity blocks instead of one (RAID 5 uses
 - Multi-level indexed files ()
 - in order to look up inode number: `ls -l ` 
 
-## 10. What is Virtualization?
+  ## 10. What is Virtualization?
 
 - Virtualization technology **enables a single PC** to run **multiple operating system** or **multiple sessions of a single OS**  
 - **Abstraction layer between the software and the physical hardware**.
@@ -892,7 +999,7 @@ Almost identical to RAID 5 it uses two parity blocks instead of one (RAID 5 uses
   - provides an isolated execution environment for application
   - all containerized applications on host share a **common OS kernel**. This eliminated the resources needed to run a separate OS for each application and greatly **reduce overhead**.
   - containers emerged as a way of running applications in more **flexible and agile** way
-  - Linux container enables running lightweight applications in isolation in the same operating system
+  - Linux container enables running **lightweight applications in isolation in the same operating system**
 - A concept related to containers is that of **microservices**
   -  instead of having a monolithic application stack, each specific service in an application is broken out into individual parts
   - **Benefits**:
